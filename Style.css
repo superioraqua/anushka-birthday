@@ -1,0 +1,936 @@
+/* ==================================
+   RESET + BASE SETUP
+================================== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html,body{
+width:100%;
+height:100%;
+overflow:hidden;
+font-family:'Poppins',sans-serif;
+background:#000;
+}
+
+/* ==================================
+   MAIN BACKGROUND
+================================== */
+
+.background{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background-image:url("images/bg.jpg");
+background-position:center;
+background-size:cover;
+background-repeat:no-repeat;
+filter:brightness(0.55);
+transform:scale(1.08);
+z-index:0;
+animation:bgZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes bgZoom{
+0%{ transform:scale(1.08); }
+100%{ transform:scale(1.15); }
+}
+
+/* overlay layer */
+
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:
+linear-gradient(
+rgba(0,0,0,.55),
+rgba(0,0,0,.82)
+);
+
+z-index:1;
+}
+
+/* ==================================
+   STARS LAYER
+================================== */
+
+#stars{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:-3;
+}
+
+/* ==================================
+   GLOBAL SCREEN HIDE
+================================== */
+
+.gift-screen,
+.birthday-screen,
+.letter-screen,
+.memory-screen,
+.final-screen{
+display:none;
+}
+
+/* ==================================
+   HOME CARD
+================================== */
+
+.card{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:88%;
+max-width:390px;
+padding:38px 28px;
+border-radius:30px;
+
+background:rgba(255,255,255,.10);
+backdrop-filter:blur(20px);
+-webkit-backdrop-filter:blur(20px);
+
+border:1px solid rgba(255,255,255,.18);
+
+box-shadow:0 8px 35px rgba(0,0,0,.35),
+0 0 40px rgba(255,0,170,.12);
+
+text-align:center;
+animation:cardIn .9s ease;
+z-index:2;
+}
+
+@keyframes cardIn{
+from{
+opacity:0;
+transform:translate(-50%,-42%);
+}
+to{
+opacity:1;
+transform:translate(-50%,-50%);
+}
+}
+
+/* ==================================
+   HOME TEXT
+================================== */
+
+.card h1{
+font-family:'Cinzel',serif;
+font-size:23px;
+letter-spacing:3px;
+color:#fff;
+margin-bottom:16px;
+text-shadow:0 0 8px #ff66cc,0 0 20px #ff66cc;
+}
+
+.card p{
+font-size:17px;
+color:#f5f5f5;
+margin-bottom:34px;
+line-height:30px;
+}
+#giftBtn{
+width:100%;
+padding:18px;
+border:none;
+border-radius:50px;
+font-size:18px;
+font-weight:600;
+color:#fff;
+cursor:pointer;
+background:linear-gradient(90deg,#ff4fd8,#7b5cff);
+box-shadow:0 0 25px rgba(255,0,170,.40);
+transition:.35s;
+}
+
+#giftBtn:hover{
+transform:translateY(-3px);
+box-shadow:0 0 35px rgba(255,0,170,.60);
+}
+
+#giftBtn:active{
+transform:scale(.96);
+}
+/* ==================================
+        GIFT SCREEN
+================================== */
+
+.gift-screen{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+background:
+linear-gradient(rgba(0,0,0,.70),rgba(0,0,0,.88)),
+url("images/prince.jpg");
+
+background-size:cover;
+background-position:center;
+backdrop-filter:blur(8px);
+-webkit-backdrop-filter:blur(8px);
+
+z-index:20;
+animation:fadeIn .8s ease;
+}
+
+/* gift box */
+
+.gift-box{
+font-size:120px;
+cursor:pointer;
+user-select:none;
+animation:floatGift 2.5s ease-in-out infinite;
+filter:drop-shadow(0 0 20px rgba(255,215,0,.6));
+}
+
+@keyframes floatGift{
+0%,100%{ transform:translateY(0); }
+50%{ transform:translateY(-15px); }
+}
+
+/* gift text */
+
+.gift-text{
+margin-top:25px;
+font-size:20px;
+color:#fff;
+text-shadow:0 0 10px #ff66cc;
+}
+
+/* ==================================
+        BIRTHDAY SCREEN
+================================== */
+
+.birthday-screen{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:25px;
+
+background:
+linear-gradient(rgba(0,0,0,.70),rgba(0,0,0,.88)),
+url("images/prince2.jpg");
+
+background-size:cover;
+background-position:center;
+
+backdrop-filter:blur(8px);
+-webkit-backdrop-filter:blur(8px);
+
+z-index:30;
+animation:fadeIn .8s ease;
+}
+
+/* typing text */
+
+#typingText{
+font-size:32px;
+color:#fff;
+font-family:'Cinzel',serif;
+text-shadow:0 0 15px #ff66cc;
+min-height:80px;
+text-align:center;
+}
+
+/* sub text */
+
+.birthday-sub{
+font-size:18px;
+color:#f2f2f2;
+margin-top:15px;
+text-align:center;
+max-width:320px;
+}
+
+/* button */
+
+#continueBtn{
+margin-top:25px;
+padding:15px 40px;
+border:none;
+border-radius:50px;
+font-size:17px;
+color:#fff;
+
+background:linear-gradient(90deg,#ff4fd8,#7b5cff);
+
+box-shadow:0 0 20px rgba(255,0,170,.4);
+
+cursor:pointer;
+transition:.3s;
+}
+
+#continueBtn:hover{
+transform:translateY(-3px);
+}
+
+#continueBtn:active{
+transform:scale(.96);
+}
+
+/* fade animation */
+
+@keyframes fadeIn{
+from{ opacity:0; }
+to{ opacity:1; }
+}
+
+/*==================================
+          LETTER PAGE
+==================================*/
+.letter-screen{
+
+display:none;
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+justify-content:center;
+align-items:center;
+
+padding:25px;
+
+background:
+linear-gradient(
+rgba(0,0,0,.45),
+rgba(0,0,0,.80)
+),
+url("images/prince2.jpg");
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+
+backdrop-filter:blur(10px);
+-webkit-backdrop-filter:blur(10px);
+
+z-index:40;
+
+animation:letterFade .8s ease;
+
+}
+
+.letter-card{
+
+position:relative;
+
+width:100%;
+max-width:390px;
+
+padding:30px;
+
+border-radius:28px;
+
+background:rgba(255,255,255,.14);
+
+backdrop-filter:blur(22px);
+-webkit-backdrop-filter:blur(22px);
+
+border:1px solid rgba(255,255,255,.28);
+
+box-shadow:
+0 10px 35px rgba(0,0,0,.20),
+0 0 18px rgba(255,255,255,.10);
+
+overflow:hidden;
+
+text-align:center;
+
+animation:cardFloat .8s ease;
+
+}
+
+.letter-card::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+border-radius:28px;
+
+background:linear-gradient(
+135deg,
+rgba(255,255,255,.30),
+rgba(255,255,255,.08) 45%,
+transparent 100%
+);
+
+pointer-events:none;
+
+}
+
+.letter-card h2{
+
+font-family:'Cinzel',serif;
+
+font-size:25px;
+
+color:#fff;
+
+margin-bottom:24px;
+
+text-shadow:
+0 0 10px #ff66cc,
+0 0 20px #ff66cc;
+
+}
+
+#letterText{
+
+font-family:'Poppins',sans-serif;
+
+font-size:17px;
+
+line-height:31px;
+
+color:#ffffff;
+
+text-align:left;
+
+white-space:pre-wrap;
+
+min-height:230px;
+
+margin-bottom:28px;
+
+}
+
+#nextBtn{
+
+width:100%;
+
+padding:17px;
+
+border:none;
+
+outline:none;
+
+border-radius:50px;
+
+background:linear-gradient(
+90deg,
+#ff4fd8,
+#7b5cff
+);
+
+color:#fff;
+
+font-family:'Poppins',sans-serif;
+
+font-size:18px;
+
+font-weight:600;
+
+cursor:pointer;
+
+box-shadow:
+0 0 22px rgba(255,0,170,.45);
+
+transition:.35s;
+
+}
+
+#nextBtn:hover{
+
+transform:translateY(-3px);
+
+box-shadow:
+0 0 35px rgba(255,0,170,.65);
+
+}
+
+#nextBtn:active{
+
+transform:scale(.96);
+
+}
+
+@keyframes letterFade{
+
+from{
+
+opacity:0;
+
+}
+
+to{
+
+opacity:1;
+
+}
+
+}
+
+@keyframes cardFloat{
+
+from{
+
+opacity:0;
+
+transform:translateY(35px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+/*==================================
+          MEMORY PAGE
+==================================*/
+
+.memory-screen{
+
+display:none;
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+padding:25px;
+
+background:
+linear-gradient(
+rgba(0,0,0,.45),
+rgba(0,0,0,.80)
+),
+url("images/prince2.jpg");
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+
+backdrop-filter:blur(10px);
+-webkit-backdrop-filter:blur(10px);
+
+z-index:50;
+
+animation:memoryFade .8s ease;
+
+}
+
+.memory-card{
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+animation:memoryCard .8s ease;
+
+}
+
+#memoryImage{
+
+width:100%;
+
+max-width:320px;
+
+border-radius:22px;
+
+object-fit:cover;
+
+box-shadow:
+0 10px 35px rgba(0,0,0,.35);
+
+opacity:1;
+
+transition:
+opacity .8s ease,
+transform .5s ease;
+
+}
+
+#memoryImage:hover{
+
+transform:scale(1.02);
+
+}
+
+#memoryNextBtn{
+
+margin-top:25px;
+
+width:100%;
+
+padding:10px 40px;
+
+border:none;
+
+border-radius:50px;
+
+font-size:17px;
+
+font-weight:600;
+
+color:#fff;
+
+cursor:pointer;
+
+background:
+linear-gradient(
+90deg,
+#ff4fd8,
+#7b5cff
+);
+
+box-shadow:
+0 0 22px rgba(255,0,170,.45);
+
+transition:.35s;
+
+}
+
+#memoryNextBtn:hover{
+
+transform:translateY(-3px);
+
+box-shadow:
+0 0 35px rgba(255,0,170,.65);
+
+}
+
+#memoryNextBtn:active{
+
+transform:scale(.96);
+
+}
+
+@keyframes memoryFade{
+
+from{
+
+opacity:0;
+
+}
+
+to{
+
+opacity:1;
+
+}
+
+}
+
+@keyframes memoryCard{
+
+from{
+
+opacity:0;
+
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+/* ==================================
+           FINAL PAGE
+==================================*/
+
+.final-screen{
+
+display:none;
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+padding:25px;
+
+background:
+linear-gradient(
+rgba(0,0,0,.40),
+rgba(0,0,0,.78)
+),
+url("images/prince2.jpg");
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+
+backdrop-filter:blur(12px);
+-webkit-backdrop-filter:blur(12px);
+
+z-index:999;
+
+animation:finalFade 1s ease;
+
+overflow:hidden;
+
+}
+
+.final-card{
+
+width:90%;
+
+max-width:390px;
+
+padding:35px 28px;
+
+border-radius:30px;
+
+background:rgba(255,255,255,.16);
+
+backdrop-filter:blur(28px);
+-webkit-backdrop-filter:blur(28px);
+
+border:1.5px solid rgba(255,255,255,.35);
+
+box-shadow:
+0 15px 45px rgba(0,0,0,.20),
+0 0 20px rgba(255,255,255,.12);
+
+text-align:center;
+
+position:relative;
+
+overflow:hidden;
+
+animation:cardPop 1s ease;
+
+}
+.final-card::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+border-radius:30px;
+
+background:linear-gradient(
+135deg,
+rgba(255,255,255,.30),
+rgba(255,255,255,.08) 45%,
+transparent 100%
+);
+
+pointer-events:none;
+
+}
+
+.final-card h1{
+
+font-family:'Cinzel',serif;
+
+font-size:30px;
+
+color:#fff;
+
+margin-bottom:10px;
+
+text-shadow:
+0 0 10px #ff66cc,
+0 0 25px #ff66cc;
+
+position:relative;
+z-index:2;
+
+}
+
+.final-card h2{
+
+font-size:25px;
+
+font-weight:600;
+
+color:#ffd6f4;
+
+margin-bottom:24px;
+
+position:relative;
+z-index:2;
+
+}
+
+.final-card p{
+
+font-family:'Poppins',sans-serif;
+
+font-size:18px;
+
+line-height:34px;
+
+color:#fff;
+
+text-align:center;
+
+white-space:pre-line;
+
+position:relative;
+z-index:2;
+
+}
+
+@keyframes cardPop{
+
+0%{
+
+opacity:0;
+
+transform:scale(.8);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:scale(1);
+
+}
+
+}
+/*==================================
+            HEARTS
+==================================*/
+
+#hearts{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+pointer-events:none;
+
+overflow:hidden;
+
+z-index:65;
+
+}
+
+.heart{
+
+position:absolute;
+
+bottom:-60px;
+
+font-size:22px;
+
+pointer-events:none;
+
+animation:heartFloat linear forwards;
+
+}
+
+@keyframes heartFloat{
+
+0%{
+
+transform:translateY(0) scale(.6);
+
+opacity:0;
+
+}
+
+15%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-120vh) scale(1.4);
+
+opacity:0;
+
+}
+
+}
+
+/*==================================
+          FINAL ANIMATION
+==================================*/
+
+@keyframes finalFade{
+
+from{
+
+opacity:0;
+
+}
+
+to{
+
+opacity:1;
+
+}
+
+}
